@@ -1,7 +1,6 @@
-# Welcome to the time-series-analysis-in-R wiki!
 ![image](https://user-images.githubusercontent.com/36187672/161397553-f453209d-8b92-46c4-863e-e52398de521f.png)
 
-
+# Welcome to the time-series-analysis-in-R wiki!
 
 Firstly we will install some packages which we will use to perform time series analysis.
 `install.packages("tseries")`
