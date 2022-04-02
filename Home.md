@@ -1,4 +1,7 @@
 # Welcome to the time-series-analysis-in-R wiki!
+![image](https://user-images.githubusercontent.com/36187672/161397553-f453209d-8b92-46c4-863e-e52398de521f.png)
+
+
 
 Firstly we will install some packages which we will use to perform time series analysis.
 `install.packages("tseries")`
@@ -32,9 +35,12 @@ Using tseries package, calculated using ADF test
 #### step1. 
 is to see whether variable is stationary or not stationary. 
 
-plot(time_series_data$GDP...2)
+`plot(time_series_data$GDP...2)`
 
-plot.ts(GDP...2)
+`plot.ts(GDP...2)`
+
+![Rplot09](https://user-images.githubusercontent.com/36187672/161396755-37be6553-8f51-4ad0-af25-e865681e4b6d.jpeg)
+
 
 we find that mean and variance are shifting
 now to do same thing we will undergo ADF test
@@ -77,6 +83,8 @@ graphically we can plot and see
 
 `plot.ts(RGDP)`
 
+![Rplot](https://user-images.githubusercontent.com/36187672/161396780-60df5fcd-81ed-45dd-a340-30d5ea30f7e3.jpeg)
+
 we find mean is common across the plot. This means we have converted non stationary data into stationary data.
 
 
@@ -89,7 +97,7 @@ current situation also needs to be acknowledge.
 
 Moving Average- when we forecast using error term and its lagged values.
 MA(lagged of Ui)
-current devlopment will be considered in error term Ui
+current development will be considered in error term Ui
 
 For correct analysis both AR-MA will be used. we use past values and future values.
 
@@ -115,7 +123,14 @@ corlogram plots lagged variable and autocorrelation. we plot corologram distribu
 
 `acf(time_series_data$GDP...2, plot= T)`
 
+![acf gdp](https://user-images.githubusercontent.com/36187672/161397030-bdd2be11-52e0-4a8c-9344-4cf59189681d.jpeg)
+
+
+
 `pacf(time_series_data$GDP...2, plot = T)`
+
+![pacf gdp](https://user-images.githubusercontent.com/36187672/161397038-b56855f1-5d88-477f-a271-50b0aef47bd5.jpeg)
+
 
 (type of model) - (pattern of acf) - (pattern of pacf)
 * AR(p) - there should be expotential decay. That is decline as values goes on. - there should be significant spike lag p.
@@ -128,7 +143,14 @@ in the GDPseries we find acg is damping and pacf is spike. Hence appropriate mod
 but we will perform ACF on lagged difference RGDP
 
 `acf(RGDP)`
+
+![pacf rgdp](https://user-images.githubusercontent.com/36187672/161397041-ab5bdf57-da0a-4a28-8469-8d203f09fd53.jpeg)
+
+
 `pacf(RGDP)`
+
+![rgdp acf](https://user-images.githubusercontent.com/36187672/161397049-3429db5b-bccc-44d2-98ba-3fb4c921ba7a.jpeg)
+
 
 We find spikes in both. this doesnt matches our points. so we will use ARIMA 
 if all the lagged values are affecting than its non staionary. 
@@ -166,13 +188,22 @@ if they are connected there is error in model.
 by this we are trying to find if iany
 
 `acf(residual)`
-no immedieate correlation was found with residual and lagged variable
+no immedieate correlation was found with residual and lagged variable. 7th line in the corlogram touches the blue line. we can see its not an immediate line. hence our data is free of any residuals.
+
+![recidual acf](https://user-images.githubusercontent.com/36187672/161397080-7674b7bc-203d-42cc-b25e-603ad84f11fd.jpeg)
+
 
 `plot(residual)`
 we find mean is zero
 
+![residual](https://user-images.githubusercontent.com/36187672/161397085-c7faf5e2-de68-4f65-8268-9fa664242a7f.jpeg)
+
+
 `gghistogram(residual)`
 we find that it has normal bell shape curve
+
+![residual histogram](https://user-images.githubusercontent.com/36187672/161397090-08dfafb4-3908-4582-aced-3dcd29ab4df0.jpeg)
+
 
 hence model is fit for forecasting purpose.
 
@@ -184,6 +215,19 @@ final and import part is to forecast. To do so we will perform forecasting pon t
 `fDGDP`
 
 in this is we get future values at point, and at confidence intervals. These values are in log. we need to take  antilog of fDGDP to reach GDP and forecaste it.
+
+in other way we can also do this to forecast- 
+`futureV <- forecast(GDP, h= 10, level=c(99.5))`
+`plot(futureV)`
+
+![forecaste gdp](https://user-images.githubusercontent.com/36187672/161397235-1801fa5f-8443-403d-9afa-f9f9494eaecb.jpeg)
+
+
+futureV <- forecast(modelDGDP, h= 10, level=c(99.5))
+plot(futureV)
+
+![model dgdp forecaste](https://user-images.githubusercontent.com/36187672/161397244-8f5dab95-f276-4462-a85d-090af749cd2b.jpeg)
+
 
 ARIMA is mean concerned. VAR is variance concerned  model. so if data series has constant mean we can use Arima
 
