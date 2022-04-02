@@ -222,8 +222,8 @@ in other way we can also do this to forecast-
 ![forecaste gdp](https://user-images.githubusercontent.com/36187672/161397235-1801fa5f-8443-403d-9afa-f9f9494eaecb.jpeg)
 
 
-futureV <- forecast(modelDGDP, h= 10, level=c(99.5))
-plot(futureV)
+`futureV <- forecast(modelDGDP, h= 10, level=c(99.5))`
+`plot(futureV)`
 
 ![model dgdp forecaste](https://user-images.githubusercontent.com/36187672/161397244-8f5dab95-f276-4462-a85d-090af749cd2b.jpeg)
 
