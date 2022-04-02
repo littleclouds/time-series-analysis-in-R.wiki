@@ -15,6 +15,8 @@ Second step is to library all the pacakages. This is an important step.
 Now we will import the excel sheet we have. This sheet is of GDP,PCI,PCE of a random country.
 We can import it by using commands or directly using _import dataset_ option in the R studio.
 
+[download file](https://docs.google.com/spreadsheets/d/1pRTTPypoT9JqRZMeYET7bDAXRQLSW9cz/edit?usp=sharing&ouid=104485448320612988511&rtpof=true&sd=true)
+
 `attach(time_series_data)`
 
 File is ready to use.
