@@ -12,7 +12,9 @@ Second step is to library all the pacakages. This is an important step.
 
 Now we will import the excel sheet we have. This sheet is of GDP,PCI,PCE of a random country.
 We can import it by using commands or directly using _import dataset_ option in the R studio.
+
 `attach(time_series_data)`
+
 File is ready to use.
 
 ## Box Jinkension methodlogy- it is four step procedure.
@@ -29,41 +31,59 @@ Using tseries package, calculated using ADF test
 
 #### step1. 
 is to see whether variable is stationary or not stationary. 
+
 plot(time_series_data$GDP...2)
+
 plot.ts(GDP...2)
 
 we find that mean and variance are shifting
 now to do same thing we will undergo ADF test
+
 `adf.test(GDP...2)`
 
 **result:-**
 > Augmented Dickey-Fuller Test
+
 > data:  GDP...2
+
 > Dickey-Fuller = -2.7352, Lag order = 4, p-value = 0.2738
+
 > alternative hypothesis: stationary
+
 at 5% we are geting p= 0.2738 which is greater han 0.05. So, we will accept null hypotheseis i.e. there is a presence of unit root data is non stationary.
 
 #### step 3.
 in order to remove the non stationarity from the data, we will take lagged difference. in lagged difference we simply subtract the current data with its previous value. in such a way we may be are able to create a stationary. but we need to understand that it is not always that we get a stationary data after one time lagged difference.
 When data  series is non priced data we will take simple difference data. otherwise, log difference of data. In this we are using GDP data which is priced data so we will take log difference.
+
 `RGDP= diff(log(GDP...2))`
+
 Thus we create a new variable to stores lagged values of GDP. After creating we will again test for stationarity to confirm.
+
 `adf.test(RGDP)`
 
 **result**
 > Augmented Dickey-Fuller Test
+
 > data:  RGDP
+
 > Dickey-Fuller = -3.5716, Lag order = 4, p-value = 0.04058
+
 > alternative hypothesis: stationary
+
 At 5% we get p value less tha 0.05 so we have stationary data.
+
 graphically we can plot and see
+
 `plot.ts(RGDP)`
+
 we find mean is common across the plot. This means we have converted non stationary data into stationary data.
 
 
 ## Estimation
-this is about estimating the values using diffrent models. 
-Auto Regressio nmodel-when the lag value decide the futurestic value
+this is about estimating the values using different models. 
+
+Auto Regression model-when the lag value decide the futurestic value
 AR1(one time lag),AR2(two time lag)
 current situation also needs to be acknowledge.
 
@@ -71,17 +91,18 @@ Moving Average- when we forecast using error term and its lagged values.
 MA(lagged of Ui)
 current devlopment will be considered in error term Ui
 
-for correct analysis both AR-MA will be used. we use past values and future values.
+For correct analysis both AR-MA will be used. we use past values and future values.
 
-ARIMA i stands for intergated, integrated at what level.
-if original i=0 if level stayionary
-if i = 1 then stationary at level 1
-if i = 2 then staionary  at level 2
+ARIMA i stands for integeated, integrated at what level.
+1. if original i=0 if level stationary
+2. if i = 1 then stationary at level 1
+3. if i = 2 then staionary  at level 2
+
 ARIMA(1(laged values considered), 1(level of intergation at what level), 1(error term ka one time lag))
 IT INCLUDESS
-AR model auto regresssion. this includes lagged values.
-MA model moving avg. it uses error term lagged values.
-ARIMA includes both lagged and error terms. this includes stationary condition.(must)
+* AR model auto regresssion. this includes lagged values.
+* MA model moving avg. it uses error term lagged values.
+* ARIMA includes both lagged and error terms. this includes stationary condition.(must)
 
 ### step 1
 How to decide which lagged values to be considered. i.e first lagged or second lagged?? it will AR1,2,3.
@@ -93,18 +114,23 @@ We will ACF and partial CF. If we consider all the variable are impacting than w
 corlogram plots lagged variable and autocorrelation. we plot corologram distribution to find which model to be used.
 
 `acf(time_series_data$GDP...2, plot= T)`
+
 `pacf(time_series_data$GDP...2, plot = T)`
 
 (type of model) - (pattern of acf) - (pattern of pacf)
-AR(p) - there should be exotential decay. That is decline as values goes on.- there should be significant spike lag p.
-MA(q) - there should be significant spike lag p.- there should be exotential decay. or with damp.
-ARMA(p,q)- when there in expotential decay.- expotential decay in both cases.
+* AR(p) - there should be expotential decay. That is decline as values goes on. - there should be significant spike lag p.
+* MA(q) - there should be significant spike lag q. - there should be expotential decay or with damp.
+* ARMA(p,q)- when there in expotential decay.- expotential decay in both cases.
+
 In realtity, we may not get fully exopotential and spikes. So, we will use Ui(error term). 
 
 in the GDPseries we find acg is damping and pacf is spike. Hence appropriate model is AR(p) i.e Auto regression
+but we will perform ACF on lagged difference RGDP
 
-acf(RGDP)
-pacf(RGDP)
+`acf(RGDP)`
+`pacf(RGDP)`
+
+We find spikes in both. this doesnt matches our points. so we will use ARIMA 
 if all the lagged values are affecting than its non staionary. 
 we will take all the lagged value which are over or touchig the blue line in the ACF.
 
@@ -112,23 +138,24 @@ we will take all the lagged value which are over or touchig the blue line in the
 now after doing ACF and getting which model to use, we will perform estimation with RGDP, which is our lagged variable.
 `auto.arima(RGDP)`
 
-result
-Series: RGDP 
-ARIMA(1,0,0) with non-zero mean 
+**result**
+> Series: RGDP 
+> ARIMA(1,0,0) with non-zero mean 
 
-Coefficients:
-         ar1    mean
-      0.2783  0.0060
-s.e.  0.1031  0.0014
+> Coefficients:
+>          ar1    mean
+>       0.2783  0.0060
+> s.e.  0.1031  0.0014
 
-sigma^2 estimated as 9.136e-05:  log likelihood=282.1
-AIC=-558.21   AICc=-557.92   BIC=-550.81
+> sigma^2 estimated as 9.136e-05:  log likelihood=282.1
+> AIC=-558.21   AICc=-557.92   BIC=-550.81
 
 we have found ARIMA( 1,0,0) to be used for model. and estimates are 0.273 and 0.060.
 
 ## Diganostic
 conditions for diganostic checking. To perform diganostic checking we will measure error term relationship with lagged variable. 
 if they are connected there is error in model. 
+
 1.residual should be independent/ not be correlated
 2.residuals should have zero mean
 3.residual are normlly distributed.
@@ -139,7 +166,7 @@ if they are connected there is error in model.
 by this we are trying to find if iany
 
 `acf(residual)`
-no immedideate correlation was found with residual and lagged variable
+no immedieate correlation was found with residual and lagged variable
 
 `plot(residual)`
 we find mean is zero
@@ -150,14 +177,15 @@ we find that it has normal bell shape curve
 hence model is fit for forecasting purpose.
 
 ## Forecasting
+final and import part is to forecast. To do so we will perform forecasting pon the dGDP which is our model we created using lagged variables.
 
-forecaste dGDP
+`forecaste dGDP`
+`fDGDP = forecast(modelDGDP, h = 10)`
+`fDGDP`
 
-fDGDP = forecast(modelDGDP, h = 10)
-fDGDP
-antilog
+in this is we get future values at point, and at confidence intervals. These values are in log. we need to take  antilog of fDGDP to reach GDP and forecaste it.
 
-ARIMA is mean concerend. VAR is variance concered  model. so if data series has constant mean we can use Arima
+ARIMA is mean concerned. VAR is variance concerned  model. so if data series has constant mean we can use Arima
 
 
 
